@@ -158,8 +158,10 @@ const SITE_CONTENT = {
   ],
 
   // ---------- 联系方式（留空的不会显示） ----------
+  wechatQr: "wechatqr", // 微信二维码（内置图片）
   contacts: [
-    { label: "微信", value: "" },
+    { label: "手机号", value: "13686922929" },
+    { label: "微信", value: "13686922929" },
     { label: "邮箱", value: "" },
     { label: "抖音", value: "" },
     { label: "小红书", value: "" },
