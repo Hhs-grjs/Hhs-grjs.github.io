@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tou · 短视频运营</title>
+<meta name="description" content="Tou 的个人网站：短视频运营，视频作品展示。">
+<style>
+  :root{
+    --bg:#0e0f13; --card:#171922; --card2:#1e212e; --text:#f2f3f7;
+    --muted:#9aa0b4; --accent:#ffb02e; --accent2:#ff5c39; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
+    background:rgba(14,15,19,.78);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav nav a{color:var(--muted);margin-left:26px;font-size:15px}
+  .nav nav a:hover{color:var(--text)}
+  .hero{padding:84px 0 64px;text-align:center;
+    background:radial-gradient(640px 320px at 50% -60px,rgba(255,176,46,.16),transparent 70%)}
+  .avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;object-fit:cover;
+    display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#14151c;
+    border:3px solid rgba(255,255,255,.14)}
+  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.2}
+  .hero .title{color:var(--accent);font-weight:700;font-size:clamp(17px,2.6vw,21px);margin-top:8px}
+  .hero .tagline{color:var(--muted);max-width:620px;margin:16px auto 0;font-size:16px}
+  section{padding:52px 0 8px}
+  h2{font-size:26px;margin-bottom:22px}
+  h2::before{content:"";display:inline-block;width:5px;height:22px;border-radius:3px;
+    background:linear-gradient(var(--accent),var(--accent2));margin-right:12px;vertical-align:-3px}
+  .about p{color:#d6d9e4;max-width:760px;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .service{background:var(--card);border:1px solid rgba(255,255,255,.06);
+    border-radius:var(--radius);padding:22px}
+  .service h3{font-size:17px;margin-bottom:6px}
+  .service p{color:var(--muted);font-size:14px}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .work{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);
+    overflow:hidden;transition:transform .25s,border-color .25s}
+  .work:hover{transform:translateY(-4px);border-color:rgba(255,176,46,.45)}
+  .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card2)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+  .play i{width:58px;height:58px;border-radius:50%;background:rgba(255,176,46,.95);
+    display:flex;align-items:center;justify-content:center;font-style:normal;
+    color:#14151c;font-size:22px;padding-left:4px}
+  .work .body{padding:18px 20px 20px}
+  .work h3{font-size:18px;margin-bottom:6px}
+  .work p{color:var(--muted);font-size:14px}
+  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;color:var(--accent);border:1px solid rgba(255,176,46,.4);
+    padding:2px 10px;border-radius:999px}
+  .pending{color:var(--muted);font-size:13px;margin-top:12px}
+  .contacts{display:flex;flex-wrap:wrap;gap:14px}
+  .contact{background:var(--card);border:1px solid rgba(255,255,255,.06);
+    border-radius:14px;padding:14px 20px;font-size:15px}
+  .contact b{color:var(--accent);margin-right:10px}
+  footer{margin-top:72px;padding:28px 0 36px;border-top:1px solid rgba(255,255,255,.06);
+    color:var(--muted);font-size:13px;text-align:center}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;
+    align-items:center;justify-content:center;padding:22px}
+  .modal.open{display:flex}
+  .modal video{max-width:min(960px,100%);max-height:86vh;border-radius:14px;background:#000}
+  .modal .close{position:absolute;top:18px;right:22px;font-size:30px;color:#fff;
+    background:none;border:none;cursor:pointer}
+  @media(max-width:560px){.nav nav a{margin-left:16px}.hero{padding:56px 0 44px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo" id="logo"></div>
+  <nav><a href="#about">介绍</a><a href="#works">作品</a><a href="#contact">联系</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div id="avatar"></div>
+  <h1 id="name"></h1>
+  <div class="title" id="title"></div>
+  <p class="tagline" id="tagline"></p>
+</div></div>
+
+<main class="wrap">
+  <section id="about"><h2>个人介绍</h2><div class="about" id="aboutBody"></div></section>
+  <section><h2>我能做什么</h2><div class="grid" id="services"></div></section>
+  <section id="works"><h2>视频作品</h2><div class="works" id="worksBody"></div></section>
+  <section id="contact"><h2>联系我</h2><div class="contacts" id="contacts"></div></section>
+</main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<div class="modal" id="modal">
+  <button class="close" id="modalClose" aria-label="关闭">×</button>
+  <video id="modalVideo" controls playsinline></video>
+</div>
+
+<script src="covers.js"></script>
+<script src="content.js"></script>
+<script>
+  const c = SITE_CONTENT;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+  document.title = c.name + " · " + c.title;
+  document.getElementById("logo").innerHTML = esc(c.name) + "<span>.</span>";
+  document.getElementById("name").textContent = c.name;
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("tagline").textContent = c.tagline;
+  document.getElementById("avatar").innerHTML = c.avatar
+    ? '<img class="avatar" src="' + esc(c.avatar) + '" alt="">'
+    : '<div class="avatar">' + esc(c.name.slice(0,1)) + "</div>";
+
+  document.getElementById("aboutBody").innerHTML =
+    c.about.map(p => "<p>" + esc(p) + "</p>").join("");
+  document.getElementById("services").innerHTML = c.services.map(s =>
+    '<div class="service"><h3>' + esc(s.name) + "</h3><p>" + esc(s.desc) + "</p></div>").join("");
+
+  const modal = document.getElementById("modal");
+  const modalVideo = document.getElementById("modalVideo");
+  function openWork(w){
+    if (!w.video) return;
+    if (/\.mp4($|\?)/i.test(w.video)) {
+      modalVideo.src = w.video; modal.classList.add("open"); modalVideo.play();
+    } else window.open(w.video, "_blank");
+  }
+  function closeModal(){ modal.classList.remove("open"); modalVideo.pause(); modalVideo.removeAttribute("src"); }
+  document.getElementById("modalClose").onclick = closeModal;
+  modal.onclick = e => { if (e.target === modal) closeModal(); };
+
+  document.getElementById("worksBody").innerHTML = c.works.map((w,i) =>
+    '<article class="work" data-i="' + i + '" style="cursor:' + (w.video ? "pointer" : "default") + '">' +
+      '<div class="cover"><img src="' + esc((typeof COVERS !== "undefined" ? COVERS : {})[w.cover] || w.cover) + '" alt="' + esc(w.title) + '" loading="lazy">' +
+      (w.video ? '<div class="play"><i>▶</i></div>' : "") + "</div>" +
+      '<div class="body"><h3>' + esc(w.title) + "</h3><p>" + esc(w.desc) + "</p>" +
+      '<div class="tags">' + (w.tags||[]).map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+      (w.video ? "" : '<div class="pending">视频链接待添加</div>') +
+      "</div></article>").join("");
+  document.querySelectorAll(".work").forEach(el =>
+    el.onclick = () => openWork(c.works[+el.dataset.i]));
+
+  const contacts = c.contacts.filter(x => x.value);
+  document.getElementById("contacts").innerHTML = contacts.length
+    ? contacts.map(x => '<div class="contact"><b>' + esc(x.label) + "</b>" + esc(x.value) + "</div>").join("")
+    : '<div class="contact">联系方式待添加（在 content.js 里填）</div>';
+
+  document.getElementById("footer").textContent =
+    "© " + new Date().getFullYear() + " " + c.name + " · " + c.title;
+</script>
+</body>
+</html>
