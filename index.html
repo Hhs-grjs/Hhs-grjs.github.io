@@ -268,7 +268,7 @@
   $("name").textContent = c.name;
   $("tagline").textContent = c.tagline;
   $("avatar").innerHTML = c.avatar
-    ? '<img class="avatar" src="' + esc(c.avatar) + '" alt="">'
+    ? '<img class="avatar" src="' + esc((typeof COVERS !== "undefined" ? COVERS : {})[c.avatar] || c.avatar) + '" alt="' + esc(c.name) + '">'
     : '<div class="avatar">' + esc(c.name.slice(0,1)) + "</div>";
   $("footer").textContent = "© " + new Date().getFullYear() + " " + c.name + " · " + c.title;
 
