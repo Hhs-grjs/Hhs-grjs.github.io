@@ -3,99 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tou · 短视频运营</title>
-<meta name="description" content="Tou 的个人网站：短视频运营，视频作品展示。">
+<title>黄海生 · 新媒体运营</title>
+<meta name="description" content="黄海生的个人网站：新媒体运营 / 短视频运营，企业账号0-1搭建、矩阵运营、私域获客，视频作品展示。">
 <style>
   :root{
-    --bg:#0e0f13; --card:#171922; --card2:#1e212e; --text:#f2f3f7;
-    --muted:#9aa0b4; --accent:#ffb02e; --accent2:#ff5c39; --radius:18px;
+    --bg:#0c0d12; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+    --text:#f4f5f9; --muted:#9aa0b4; --accent:#ffb02e; --accent2:#ff5c39; --radius:20px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--text);
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);overflow-x:hidden;
     font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-    line-height:1.7;-webkit-font-smoothing:antialiased}
+    line-height:1.75;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);
-    background:rgba(14,15,19,.78);border-bottom:1px solid rgba(255,255,255,.06)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(12,13,18,.75);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
   .logo{font-weight:800;font-size:19px;letter-spacing:.5px}
   .logo span{color:var(--accent)}
-  .nav nav a{color:var(--muted);margin-left:26px;font-size:15px}
-  .nav nav a:hover{color:var(--text)}
-  .hero{padding:84px 0 64px;text-align:center;
-    background:radial-gradient(640px 320px at 50% -60px,rgba(255,176,46,.16),transparent 70%)}
-  .avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;object-fit:cover;
-    display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;
+  .nav nav a{color:var(--muted);margin-left:24px;font-size:15px;transition:color .2s}
+  .nav nav a:hover,.nav nav a.active{color:var(--accent)}
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 70px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(560px 300px at 18% 0%,rgba(255,176,46,.18),transparent 70%),
+      radial-gradient(560px 320px at 84% 10%,rgba(255,92,57,.15),transparent 70%),
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    mask-image:linear-gradient(#000 72%,transparent)}
+  .badge{display:inline-block;padding:5px 16px;border:1px solid rgba(255,176,46,.45);
+    border-radius:999px;color:var(--accent);font-size:13px;letter-spacing:1px;
+    background:rgba(255,176,46,.07)}
+  .avatar{width:108px;height:108px;border-radius:50%;margin:26px auto 20px;object-fit:cover;
+    display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;
     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#14151c;
-    border:3px solid rgba(255,255,255,.14)}
-  .hero h1{font-size:clamp(34px,6vw,54px);line-height:1.2}
-  .hero .title{color:var(--accent);font-weight:700;font-size:clamp(17px,2.6vw,21px);margin-top:8px}
-  .hero .tagline{color:var(--muted);max-width:620px;margin:16px auto 0;font-size:16px}
-  section{padding:52px 0 8px}
-  h2{font-size:26px;margin-bottom:22px}
-  h2::before{content:"";display:inline-block;width:5px;height:22px;border-radius:3px;
-    background:linear-gradient(var(--accent),var(--accent2));margin-right:12px;vertical-align:-3px}
-  .about p{color:#d6d9e4;max-width:760px;margin-bottom:12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-  .service{background:var(--card);border:1px solid rgba(255,255,255,.06);
-    border-radius:var(--radius);padding:22px}
-  .service h3{font-size:17px;margin-bottom:6px}
-  .service p{color:var(--muted);font-size:14px}
-  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-  .work{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);
-    overflow:hidden;transition:transform .25s,border-color .25s}
-  .work:hover{transform:translateY(-4px);border-color:rgba(255,176,46,.45)}
-  .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card2)}
-  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+    border:3px solid rgba(255,255,255,.16);box-shadow:0 18px 44px rgba(255,140,40,.28)}
+  .hero h1{font-size:clamp(40px,7vw,64px);line-height:1.15;letter-spacing:2px}
+  .role-line{margin-top:14px;font-size:clamp(18px,3vw,24px);font-weight:700}
+  .role-line .fixed{color:var(--muted);font-weight:500}
+  #roleWord{color:var(--accent);display:inline-block;min-width:7em;text-align:left;
+    transition:opacity .35s,transform .35s}
+  #roleWord.swap{opacity:0;transform:translateY(8px)}
+  .tagline{color:var(--muted);max-width:680px;margin:18px auto 0;font-size:16px}
+  .cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:12px 30px;border-radius:999px;font-weight:700;font-size:15px;
+    transition:transform .2s,box-shadow .2s;display:inline-block}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#17130c;
+    box-shadow:0 12px 30px rgba(255,140,40,.32)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .stats{margin:56px auto 0;max-width:880px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 12px;backdrop-filter:blur(6px)}
+  .stat .num{font-size:34px;font-weight:800;line-height:1.1;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .label{color:var(--muted);font-size:13px;margin-top:6px}
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:13px 0;white-space:nowrap;user-select:none}
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{color:var(--muted);font-size:14px;letter-spacing:2px;margin:0 20px}
+  .marquee b{color:var(--accent);font-weight:400}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  /* ---------- sections ---------- */
+  section{padding:66px 0 6px;scroll-margin-top:76px}
+  .kicker{color:var(--accent);font-size:12px;letter-spacing:4px;font-weight:700}
+  h2{font-size:29px;margin:6px 0 24px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .about p{color:#d8dbe6;max-width:800px;margin-bottom:14px;font-size:16px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .skill{padding:7px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);font-size:14px;cursor:default;transition:all .2s}
+  .skill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:border-color .25s;transform-style:preserve-3d;will-change:transform}
+  .card:hover{border-color:rgba(255,176,46,.5)}
+  .card .idx{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:2px}
+  .card h3{font-size:19px;margin:8px 0 8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin-left:8px;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(var(--accent),var(--accent2),transparent)}
+  .job{position:relative;margin-bottom:18px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .job::before{content:"";position:absolute;left:-37px;top:26px;width:12px;height:12px;
+    border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(255,176,46,.18)}
+  .job-head{width:100%;text-align:left;background:none;border:none;color:inherit;
+    font:inherit;cursor:pointer;padding:22px 26px;display:block}
+  .job-head .period{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:1px}
+  .job-head h3{font-size:19px;margin:4px 0 2px}
+  .job-head .role{color:var(--muted);font-size:14px}
+  .job-head .summary{color:#cfd3e0;font-size:15px;margin-top:8px}
+  .job-head .hint{color:var(--accent);font-size:13px;margin-top:10px;display:inline-block}
+  .job-head .hint::after{content:" ▾";transition:transform .3s;display:inline-block}
+  .job.open .hint::after{transform:rotate(180deg)}
+  .job-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .job-body ul{padding:0 26px 24px 44px;color:var(--muted);font-size:14.5px}
+  .job-body li{margin-bottom:7px}
+  .job-body li::marker{color:var(--accent)}
+  /* ---------- works ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .filter{padding:7px 18px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;
+    transition:all .2s}
+  .filter:hover{color:var(--text);border-color:var(--accent)}
+  .filter.on{background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#17130c;font-weight:700;border-color:transparent}
+  .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:border-color .25s,opacity .3s,transform .3s;
+    transform-style:preserve-3d;will-change:transform}
+  .work:hover{border-color:rgba(255,176,46,.5)}
+  .work.hide{display:none}
+  .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1a1c26}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .work:hover .cover img{transform:scale(1.06)}
   .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
-  .play i{width:58px;height:58px;border-radius:50%;background:rgba(255,176,46,.95);
+  .play i{width:60px;height:60px;border-radius:50%;background:rgba(255,176,46,.95);
     display:flex;align-items:center;justify-content:center;font-style:normal;
-    color:#14151c;font-size:22px;padding-left:4px}
-  .work .body{padding:18px 20px 20px}
+    color:#14151c;font-size:22px;padding-left:4px;transition:transform .25s}
+  .work:hover .play i{transform:scale(1.12)}
+  .work .body{padding:20px 22px 22px}
   .work h3{font-size:18px;margin-bottom:6px}
-  .work p{color:var(--muted);font-size:14px}
-  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .work p{color:var(--muted);font-size:14.5px}
+  .tags{margin-top:13px;display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:12px;color:var(--accent);border:1px solid rgba(255,176,46,.4);
-    padding:2px 10px;border-radius:999px}
+    padding:2px 11px;border-radius:999px}
   .pending{color:var(--muted);font-size:13px;margin-top:12px}
+  /* ---------- contact / footer ---------- */
   .contacts{display:flex;flex-wrap:wrap;gap:14px}
-  .contact{background:var(--card);border:1px solid rgba(255,255,255,.06);
-    border-radius:14px;padding:14px 20px;font-size:15px}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 22px;font-size:15px;cursor:pointer;transition:all .2s}
+  .contact:hover{border-color:var(--accent);transform:translateY(-2px)}
   .contact b{color:var(--accent);margin-right:10px}
-  footer{margin-top:72px;padding:28px 0 36px;border-top:1px solid rgba(255,255,255,.06);
+  footer{margin-top:80px;padding:30px 0 40px;border-top:1px solid var(--line);
     color:var(--muted);font-size:13px;text-align:center}
-  .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;
+  #toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(20,21,28,.9);color:var(--accent);
+    font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);z-index:70;
+    background:#1e2029;border:1px solid rgba(255,176,46,.5);color:var(--text);
+    padding:11px 24px;border-radius:999px;font-size:14px;opacity:0;transition:all .3s;
+    pointer-events:none}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:none;
     align-items:center;justify-content:center;padding:22px}
   .modal.open{display:flex}
   .modal video{max-width:min(960px,100%);max-height:86vh;border-radius:14px;background:#000}
-  .modal .close{position:absolute;top:18px;right:22px;font-size:30px;color:#fff;
+  .modal .close{position:absolute;top:18px;right:22px;font-size:32px;color:#fff;
     background:none;border:none;cursor:pointer}
-  @media(max-width:560px){.nav nav a{margin-left:16px}.hero{padding:56px 0 44px}}
+  @media(max-width:560px){
+    .nav nav a{margin-left:15px;font-size:14px}
+    .hero{padding:64px 0 52px}
+    #roleWord{min-width:0}
+    .timeline{padding-left:22px}
+    .job::before{left:-29px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header><div class="wrap nav">
   <div class="logo" id="logo"></div>
-  <nav><a href="#about">介绍</a><a href="#works">作品</a><a href="#contact">联系</a></nav>
+  <nav id="mainNav">
+    <a href="#about">介绍</a><a href="#highlights">亮点</a><a href="#experience">经历</a>
+    <a href="#works">作品</a><a href="#contact">联系</a>
+  </nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
+  <span class="badge" id="badge"></span>
   <div id="avatar"></div>
   <h1 id="name"></h1>
-  <div class="title" id="title"></div>
+  <div class="role-line"><span class="fixed">我是一名</span> <span id="roleWord"></span></div>
   <p class="tagline" id="tagline"></p>
+  <div class="cta">
+    <a class="btn primary" href="#works">看视频作品</a>
+    <a class="btn ghost" href="#experience">工作经历</a>
+  </div>
+  <div class="stats" id="stats"></div>
 </div></div>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
 <main class="wrap">
-  <section id="about"><h2>个人介绍</h2><div class="about" id="aboutBody"></div></section>
-  <section><h2>我能做什么</h2><div class="grid" id="services"></div></section>
-  <section id="works"><h2>视频作品</h2><div class="works" id="worksBody"></div></section>
-  <section id="contact"><h2>联系我</h2><div class="contacts" id="contacts"></div></section>
+  <section id="about">
+    <div class="kicker reveal">ABOUT</div><h2 class="reveal">个人介绍</h2>
+    <div class="about reveal" id="aboutBody"></div>
+    <div class="skills reveal" id="skills"></div>
+  </section>
+
+  <section id="highlights">
+    <div class="kicker reveal">HIGHLIGHTS</div><h2 class="reveal">亮点成绩</h2>
+    <div class="grid" id="services"></div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker reveal">EXPERIENCE</div><h2 class="reveal">工作经历</h2>
+    <div class="timeline" id="timeline"></div>
+    <div class="grid" id="projects" style="margin-top:26px"></div>
+    <div class="card reveal" id="education" style="margin-top:18px"></div>
+  </section>
+
+  <section id="works">
+    <div class="kicker reveal">WORKS</div><h2 class="reveal">视频作品</h2>
+    <div class="filters reveal" id="filters"></div>
+    <div class="works" id="worksBody"></div>
+  </section>
+
+  <section id="contact">
+    <div class="kicker reveal">CONTACT</div><h2 class="reveal">联系我</h2>
+    <div class="contacts reveal" id="contacts"></div>
+  </section>
 </main>
 
 <footer><div class="wrap" id="footer"></div></footer>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast"></div>
 
 <div class="modal" id="modal">
   <button class="close" id="modalClose" aria-label="关闭">×</button>
@@ -106,53 +248,206 @@
 <script src="content.js"></script>
 <script>
   const c = SITE_CONTENT;
+  const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- 基础信息 ---------- */
   document.title = c.name + " · " + c.title;
-  document.getElementById("logo").innerHTML = esc(c.name) + "<span>.</span>";
-  document.getElementById("name").textContent = c.name;
-  document.getElementById("title").textContent = c.title;
-  document.getElementById("tagline").textContent = c.tagline;
-  document.getElementById("avatar").innerHTML = c.avatar
+  $("logo").innerHTML = esc(c.name) + "<span>.</span>";
+  $("badge").textContent = c.badge || c.title;
+  $("name").textContent = c.name;
+  $("tagline").textContent = c.tagline;
+  $("avatar").innerHTML = c.avatar
     ? '<img class="avatar" src="' + esc(c.avatar) + '" alt="">'
     : '<div class="avatar">' + esc(c.name.slice(0,1)) + "</div>";
+  $("footer").textContent = "© " + new Date().getFullYear() + " " + c.name + " · " + c.title;
 
-  document.getElementById("aboutBody").innerHTML =
-    c.about.map(p => "<p>" + esc(p) + "</p>").join("");
-  document.getElementById("services").innerHTML = c.services.map(s =>
-    '<div class="service"><h3>' + esc(s.name) + "</h3><p>" + esc(s.desc) + "</p></div>").join("");
+  /* ---------- 身份词轮换 ---------- */
+  const roles = c.roles && c.roles.length ? c.roles : [c.title];
+  let ri = 0;
+  $("roleWord").textContent = roles[0];
+  if (!reduced && roles.length > 1) setInterval(() => {
+    const el = $("roleWord");
+    el.classList.add("swap");
+    setTimeout(() => {
+      ri = (ri + 1) % roles.length;
+      el.textContent = roles[ri];
+      el.classList.remove("swap");
+    }, 360);
+  }, 2600);
 
-  const modal = document.getElementById("modal");
-  const modalVideo = document.getElementById("modalVideo");
+  /* ---------- 数字成绩 ---------- */
+  $("stats").innerHTML = (c.stats || []).map(s =>
+    '<div class="stat"><div class="num" data-value="' + esc(s.value) +
+    '" data-suffix="' + esc(s.suffix || "") + '">0</div>' +
+    '<div class="label">' + esc(s.label) + "</div></div>").join("");
+  function countUp(el){
+    const target = parseFloat(el.dataset.value), suffix = el.dataset.suffix;
+    const decimals = (String(el.dataset.value).split(".")[1] || "").length;
+    if (reduced) { el.textContent = target.toFixed(decimals) + suffix; return; }
+    const t0 = performance.now(), dur = 1400;
+    (function tick(t){
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* ---------- 介绍 / 技能 / 亮点 ---------- */
+  $("aboutBody").innerHTML = c.about.map(p => "<p>" + esc(p) + "</p>").join("");
+  $("skills").innerHTML = (c.skills || []).map(s =>
+    '<span class="skill">' + esc(s) + "</span>").join("");
+  $("marquee").innerHTML = Array(2).fill((c.skills || [])
+    .map(s => "<span>" + esc(s) + "</span><b>✦</b>").join("")).join("");
+  $("services").innerHTML = c.services.map((s, i) =>
+    '<div class="card tilt reveal"><div class="idx">0' + (i + 1) + "</div><h3>" +
+    esc(s.name) + "</h3><p>" + esc(s.desc) + "</p></div>").join("");
+
+  /* ---------- 工作经历（手风琴） ---------- */
+  $("timeline").innerHTML = (c.timeline || []).map(j =>
+    '<div class="job reveal"><button class="job-head" aria-expanded="false">' +
+      '<div class="period">' + esc(j.period) + "</div><h3>" + esc(j.company) + "</h3>" +
+      '<div class="role">' + esc(j.role) + "</div>" +
+      '<div class="summary">' + esc(j.summary) + "</div>" +
+      '<span class="hint">展开详情</span></button>' +
+      '<div class="job-body"><ul>' +
+      (j.points || []).map(p => "<li>" + esc(p) + "</li>").join("") +
+      "</ul></div></div>").join("");
+  document.querySelectorAll(".job-head").forEach(head => {
+    head.onclick = () => {
+      const job = head.parentElement, body = job.querySelector(".job-body");
+      const open = job.classList.toggle("open");
+      head.setAttribute("aria-expanded", open);
+      head.querySelector(".hint").textContent = open ? "收起详情" : "展开详情";
+      body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+    };
+  });
+  $("projects").innerHTML = (c.projects || []).map(p =>
+    '<div class="card tilt reveal"><div class="idx">' + esc(p.period) + "</div><h3>" +
+    esc(p.name) + " · " + esc(p.role) + "</h3><p>" + esc(p.desc) + "</p></div>").join("");
+  if (c.education) {
+    const e = c.education;
+    $("education").innerHTML = '<div class="idx">' + esc(e.period) + "</div><h3>" +
+      esc(e.school) + " · " + esc(e.major) + "</h3><p>" + esc(e.desc) + "</p>";
+  }
+
+  /* ---------- 视频作品 + 筛选 ---------- */
+  const modal = $("modal"), modalVideo = $("modalVideo");
   function openWork(w){
     if (!w.video) return;
     if (/\.mp4($|\?)/i.test(w.video)) {
       modalVideo.src = w.video; modal.classList.add("open"); modalVideo.play();
     } else window.open(w.video, "_blank");
   }
-  function closeModal(){ modal.classList.remove("open"); modalVideo.pause(); modalVideo.removeAttribute("src"); }
-  document.getElementById("modalClose").onclick = closeModal;
+  function closeModal(){
+    modal.classList.remove("open"); modalVideo.pause(); modalVideo.removeAttribute("src");
+  }
+  $("modalClose").onclick = closeModal;
   modal.onclick = e => { if (e.target === modal) closeModal(); };
+  addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-  document.getElementById("worksBody").innerHTML = c.works.map((w,i) =>
-    '<article class="work" data-i="' + i + '" style="cursor:' + (w.video ? "pointer" : "default") + '">' +
-      '<div class="cover"><img src="' + esc((typeof COVERS !== "undefined" ? COVERS : {})[w.cover] || w.cover) + '" alt="' + esc(w.title) + '" loading="lazy">' +
+  $("worksBody").innerHTML = c.works.map((w, i) =>
+    '<article class="work tilt reveal" data-i="' + i + '" data-tags="' +
+      esc((w.tags || []).join(",")) + '" style="cursor:' + (w.video ? "pointer" : "default") + '">' +
+      '<div class="cover"><img src="' +
+      esc((typeof COVERS !== "undefined" ? COVERS : {})[w.cover] || w.cover) +
+      '" alt="' + esc(w.title) + '" loading="lazy">' +
       (w.video ? '<div class="play"><i>▶</i></div>' : "") + "</div>" +
       '<div class="body"><h3>' + esc(w.title) + "</h3><p>" + esc(w.desc) + "</p>" +
-      '<div class="tags">' + (w.tags||[]).map(t => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+      '<div class="tags">' + (w.tags || []).map(t =>
+        '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
       (w.video ? "" : '<div class="pending">视频链接待添加</div>') +
       "</div></article>").join("");
   document.querySelectorAll(".work").forEach(el =>
     el.onclick = () => openWork(c.works[+el.dataset.i]));
 
-  const contacts = c.contacts.filter(x => x.value);
-  document.getElementById("contacts").innerHTML = contacts.length
-    ? contacts.map(x => '<div class="contact"><b>' + esc(x.label) + "</b>" + esc(x.value) + "</div>").join("")
-    : '<div class="contact">联系方式待添加（在 content.js 里填）</div>';
+  const allTags = ["全部", ...new Set(c.works.flatMap(w => w.tags || []))];
+  $("filters").innerHTML = allTags.map((t, i) =>
+    '<button class="filter' + (i === 0 ? " on" : "") + '" data-tag="' + esc(t) + '">' +
+    esc(t) + "</button>").join("");
+  document.querySelectorAll(".filter").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".filter").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      const tag = btn.dataset.tag;
+      document.querySelectorAll(".work").forEach(el => {
+        const show = tag === "全部" || el.dataset.tags.split(",").includes(tag);
+        el.classList.toggle("hide", !show);
+      });
+    };
+  });
 
-  document.getElementById("footer").textContent =
-    "© " + new Date().getFullYear() + " " + c.name + " · " + c.title;
+  /* ---------- 联系方式（点击复制） ---------- */
+  const contacts = c.contacts.filter(x => x.value);
+  $("contacts").innerHTML = contacts.length
+    ? contacts.map(x => '<div class="contact" data-value="' + esc(x.value) +
+        '" title="点击复制"><b>' + esc(x.label) + "</b>" + esc(x.value) + "</div>").join("")
+    : '<div class="contact">联系方式待添加</div>';
+  let toastTimer;
+  function toast(msg){
+    const t = $("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  document.querySelectorAll(".contact[data-value]").forEach(el => {
+    el.onclick = async () => {
+      try { await navigator.clipboard.writeText(el.dataset.value); toast("已复制：" + el.dataset.value); }
+      catch { toast(el.dataset.value); }
+    };
+  });
+
+  /* ---------- 滚动动画 / 计数 / 导航高亮 ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll(".num").forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  const statIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { countUp(en.target); statIO.unobserve(en.target); }
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll(".stat .num").forEach(el => statIO.observe(el));
+
+  const navLinks = [...document.querySelectorAll("#mainNav a")];
+  const secIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) navLinks.forEach(a =>
+        a.classList.toggle("active", a.hash === "#" + en.target.id));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => secIO.observe(s));
+
+  /* ---------- 卡片倾斜 ---------- */
+  if (!reduced && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".tilt").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform =
+          "perspective(800px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- 进度条 / 回到顶部 ---------- */
+  addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    $("progress").style.width = (p * 100) + "%";
+    $("toTop").classList.toggle("show", h.scrollTop > 600);
+  }, { passive: true });
+  $("toTop").onclick = () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 </script>
 </body>
 </html>
