@@ -39,6 +39,9 @@
   .badge{display:inline-block;padding:5px 16px;border:1px solid rgba(255,176,46,.45);
     border-radius:999px;color:var(--accent);font-size:13px;letter-spacing:1px;
     background:rgba(255,176,46,.07)}
+  .avatar-photo{width:min(252px,64vw);aspect-ratio:3/4;border-radius:28px;
+    margin:28px auto 22px;object-fit:cover;display:block;
+    border:2px solid rgba(255,176,46,.55);box-shadow:0 24px 54px rgba(255,140,40,.26)}
   .avatar{width:108px;height:108px;border-radius:50%;margin:26px auto 20px;object-fit:cover;
     display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;
     background:linear-gradient(135deg,var(--accent),var(--accent2));color:#14151c;
@@ -268,7 +271,7 @@
   $("name").textContent = c.name;
   $("tagline").textContent = c.tagline;
   $("avatar").innerHTML = c.avatar
-    ? '<img class="avatar" src="' + esc((typeof COVERS !== "undefined" ? COVERS : {})[c.avatar] || c.avatar) + '" alt="' + esc(c.name) + '">'
+    ? '<img class="avatar-photo" src="' + esc((typeof COVERS !== "undefined" ? COVERS : {})[c.avatar] || c.avatar) + '" alt="' + esc(c.name) + '">'
     : '<div class="avatar">' + esc(c.name.slice(0,1)) + "</div>";
   $("footer").textContent = "© " + new Date().getFullYear() + " " + c.name + " · " + c.title;
 
