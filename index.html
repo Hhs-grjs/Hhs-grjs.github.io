@@ -184,6 +184,10 @@
     align-items:center;justify-content:center;padding:22px}
   .modal.open{display:flex}
   .modal video{max-width:min(960px,100%);max-height:86vh;border-radius:14px;background:#000}
+  .qr-pop{background:#fff;border-radius:20px;padding:22px;text-align:center;max-width:88vw}
+  .qr-pop img{width:min(280px,72vw);height:auto;display:block;margin:0 auto}
+  .qr-pop p{color:#222;font-weight:700;margin-top:14px;font-size:16px}
+  .qr-pop small{color:#888;display:block;margin-top:6px;font-size:13px}
   .modal .close{position:absolute;top:18px;right:22px;font-size:32px;color:#fff;
     background:none;border:none;cursor:pointer}
   @media(max-width:560px){
@@ -218,7 +222,7 @@
   <p class="tagline" id="tagline"></p>
   <div class="cta">
     <a class="btn primary" href="#works">看视频作品</a>
-    <a class="btn wechat" id="addWechat" href="#" target="_blank" rel="noopener">添加微信</a>
+    <a class="btn wechat" id="addWechat" href="#">添加微信</a>
     <a class="btn ghost" href="#experience">工作经历</a>
   </div>
   <div class="stats" id="stats"></div>
@@ -261,6 +265,11 @@
 
 <footer><div class="wrap" id="footer"></div></footer>
 <button id="toTop" aria-label="回到顶部">↑</button>
+<div class="modal" id="qrModal">
+  <button class="close" id="qrClose" aria-label="关闭">×</button>
+  <div class="qr-pop"><img id="qrImg" alt="微信二维码">
+    <p>扫码添加我的微信</p><small>用微信扫一扫，或长按识别二维码</small></div>
+</div>
 <div id="toast"></div>
 
 <div class="modal" id="modal">
@@ -409,7 +418,23 @@
 
   /* ---------- 联系方式（点击复制） ---------- */
   const contacts = c.contacts.filter(x => x.value);
-  if (c.wechatLink) $("addWechat").href = c.wechatLink;
+  if (c.wechatLink) {
+    $("addWechat").href = c.wechatLink;
+    $("addWechat").onclick = e => {
+      const ua = navigator.userAgent;
+      const inWechat = /MicroMessenger/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+      if (inWechat || isMobile) return; // 手机/微信内：直接跳添加页
+      e.preventDefault(); // 电脑上：弹出二维码扫码添加
+      const qr = (typeof COVERS !== "undefined" ? COVERS : {})[c.wechatQr] || "";
+      if (qr) { $("qrImg").src = qr; $("qrModal").classList.add("open"); }
+      else location.href = c.wechatLink;
+    };
+    $("qrClose").onclick = () => $("qrModal").classList.remove("open");
+    $("qrModal").onclick = e => {
+      if (e.target === $("qrModal")) $("qrModal").classList.remove("open");
+    };
+  }
   const qrSrc = c.wechatQr
     ? (typeof COVERS !== "undefined" ? COVERS : {})[c.wechatQr] || c.wechatQr : "";
   $("contacts").innerHTML = (contacts.length
