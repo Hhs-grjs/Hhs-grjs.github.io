@@ -66,6 +66,7 @@
   .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#17130c;
     box-shadow:0 12px 30px rgba(255,140,40,.32)}
   .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn.wechat{background:#07c160;color:#fff;box-shadow:0 10px 28px rgba(7,193,96,.35)}
   .stats{margin:56px auto 0;max-width:880px;display:grid;
     grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -217,6 +218,7 @@
   <p class="tagline" id="tagline"></p>
   <div class="cta">
     <a class="btn primary" href="#works">看视频作品</a>
+    <a class="btn wechat" id="addWechat" href="#" target="_blank" rel="noopener">添加微信</a>
     <a class="btn ghost" href="#experience">工作经历</a>
   </div>
   <div class="stats" id="stats"></div>
@@ -407,6 +409,7 @@
 
   /* ---------- 联系方式（点击复制） ---------- */
   const contacts = c.contacts.filter(x => x.value);
+  if (c.wechatLink) $("addWechat").href = c.wechatLink;
   const qrSrc = c.wechatQr
     ? (typeof COVERS !== "undefined" ? COVERS : {})[c.wechatQr] || c.wechatQr : "";
   $("contacts").innerHTML = (contacts.length
@@ -415,8 +418,9 @@
         '" title="' + (x.label === "手机号" ? "点击拨打" : "点击复制") + '"><b>' +
         esc(x.label) + "</b>" + esc(x.value) + "</div>").join("")
     : '<div class="contact">联系方式待添加</div>') +
-    (qrSrc ? '<div class="qr-card"><img src="' + esc(qrSrc) +
-      '" alt="微信二维码"><p>微信扫码添加</p><small>手机上长按二维码识别</small></div>' : "");
+    (qrSrc ? '<a class="qr-card" href="' + esc(c.wechatLink || "#") +
+      '" target="_blank" rel="noopener" style="text-decoration:none"><img src="' + esc(qrSrc) +
+      '" alt="微信二维码"><p>微信扫码添加</p><small>点击或长按二维码识别</small></a>' : "");
   let toastTimer;
   function toast(msg){
     const t = $("toast");

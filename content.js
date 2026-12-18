@@ -159,6 +159,7 @@ const SITE_CONTENT = {
 
   // ---------- 联系方式（留空的不会显示） ----------
   wechatQr: "wechatqr", // 微信二维码（内置图片）
+  wechatLink: "https://u.wechat.com/MGvme2UeRCOQ6fgKr4v7Ad4?s=2", // 添加微信跳转链接（二维码解码）
   contacts: [
     { label: "手机号", value: "13686922929" },
     { label: "微信", value: "13686922929" },
