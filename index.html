@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>黄海生 · 新媒体运营</title>
-<meta name="description" content="黄海生的个人网站：新媒体运营 / 短视频运营，企业账号0-1搭建、矩阵运营、私域获客，视频作品展示。">
+<title>黄海生作品集 · 新媒体运营</title>
+<meta name="description" content="黄海生作品集：5年新媒体运营 / 短视频运营，企业新媒体0-1搭建、流程搭建、矩阵运营、私域获客，附视频作品。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="黄海生作品集 · 新媒体运营">
+<meta property="og:description" content="5年新媒体运营经验，擅长企业新媒体0-1搭建、短视频内容运营、矩阵流程优化与私域获客。">
+<meta property="og:url" content="https://hhs-grjs.github.io/">
+<meta property="og:image" content="https://hhs-grjs.github.io/covers/avatar.jpg">
+<link rel="icon" href="covers/avatar.jpg">
 <style>
   :root{
     --bg:#0c0d12; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
@@ -378,7 +384,7 @@
   document.querySelectorAll(".work").forEach(el =>
     el.onclick = () => openWork(c.works[+el.dataset.i]));
 
-  const allTags = ["全部", ...new Set(c.works.flatMap(w => w.tags || []))];
+  const allTags = ["全部", ...new Set(c.works.map(w => (w.tags || [])[0]).filter(Boolean))];
   $("filters").innerHTML = allTags.map((t, i) =>
     '<button class="filter' + (i === 0 ? " on" : "") + '" data-tag="' + esc(t) + '">' +
     esc(t) + "</button>").join("");
