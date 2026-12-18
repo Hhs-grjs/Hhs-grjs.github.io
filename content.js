@@ -19,7 +19,6 @@ const SITE_CONTENT = {
   // value 是数字，suffix 是后面跟的单位
   stats: [
     { value: 20, suffix: "W+", label: "服装号粉丝增长" },
-    { value: 2.2, suffix: "亿+", label: "年 GMV（部门视频负责人）" },
     { value: 1000, suffix: "+", label: "单月获客留资" },
     { value: 50, suffix: "W+", label: "播放量 · 多条自然流爆款获客视频" },
     { value: 5, suffix: "年+", label: "新媒体运营经验" },
