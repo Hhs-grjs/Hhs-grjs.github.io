@@ -91,6 +91,12 @@
   .card .idx{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:2px}
   .card h3{font-size:19px;margin:8px 0 8px}
   .card p{color:var(--muted);font-size:14.5px}
+  .card.project{border-color:rgba(255,176,46,.35);
+    background:linear-gradient(160deg,rgba(255,176,46,.09),rgba(255,92,57,.05) 55%,var(--card))}
+  .metric{font-size:42px;font-weight:800;line-height:1.15;margin:10px 0 2px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .metric-label{color:var(--accent);font-size:13.5px;font-weight:700;margin-bottom:10px}
   /* ---------- timeline ---------- */
   .timeline{position:relative;margin-left:8px;padding-left:30px}
   .timeline::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
@@ -217,9 +223,11 @@
   </section>
 
   <section id="experience">
-    <div class="kicker reveal">EXPERIENCE</div><h2 class="reveal">工作经历</h2>
+    <div class="kicker reveal">PROJECTS</div><h2 class="reveal">项目经历</h2>
+    <div class="grid" id="projects"></div>
+    <div class="kicker reveal" style="margin-top:54px">EXPERIENCE</div>
+    <h2 class="reveal">工作经历</h2>
     <div class="timeline" id="timeline"></div>
-    <div class="grid" id="projects" style="margin-top:26px"></div>
     <div class="card reveal" id="education" style="margin-top:18px"></div>
   </section>
 
@@ -326,8 +334,11 @@
     };
   });
   $("projects").innerHTML = (c.projects || []).map(p =>
-    '<div class="card tilt reveal"><div class="idx">' + esc(p.period) + "</div><h3>" +
-    esc(p.name) + " · " + esc(p.role) + "</h3><p>" + esc(p.desc) + "</p></div>").join("");
+    '<div class="card project tilt reveal"><div class="idx">' + esc(p.period) + "</div><h3>" +
+    esc(p.name) + " · " + esc(p.role) + "</h3>" +
+    (p.metric ? '<div class="metric">' + esc(p.metric) + '</div><div class="metric-label">' +
+      esc(p.metricLabel || "") + "</div>" : "") +
+    "<p>" + esc(p.desc) + "</p></div>").join("");
   if (c.education) {
     const e = c.education;
     $("education").innerHTML = '<div class="idx">' + esc(e.period) + "</div><h3>" +
